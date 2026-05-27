@@ -6,10 +6,21 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [userName, setUserName] = useState('')
+
+  //User account has: first name, last name, email
+  const [user, setUser] = useState({
+    firstName: '',
+    lastName: '',
+    email: ''
+  });
+
+  const isSaveButtonDisabled = isLoading || noteContent.length === 0;
 
   return (
     <>
       <section id="center">
+        <button disabled={isSaveButtonDisabled} onClick={handleSave}>Save</button>
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
